@@ -1,0 +1,159 @@
+# One shop on one server: PostgreSQL, Redis, the API, the storefront, nightly backups and Caddy
+# (HTTPS certificates from Let's Encrypt, compression, caching). See docs/deployment.md.
+#
+#   cp deploy/env.example deploy/.env      then fill it in (never commit it)
+#   docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
+#
+# More shops on the same server: npm run new-store -- <slug> <domain> (adds deploy/stores/<slug>.*).
+
+name: toyverse
+
+x-api-env: &api-env
+  NODE_ENV: production
+  DATABASE_URL: postgresql://toyverse:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in deploy/.env}@db:5432/${STORE_DB:-toyverse}
+  REDIS_URL: redis://redis:6379/0
+  PUBLIC_WEB_URL: https://${STORE_DOMAIN:?set STORE_DOMAIN in deploy/.env}
+  API_PUBLIC_URL: https://${STORE_DOMAIN}
+  APP_SECRET: ${APP_SECRET:?set APP_SECRET in deploy/.env (openssl rand -hex 32)}
+  COOKIE_SECURE: "true"
+  # Caddy is the one proxy in front of the API.
+  TRUST_PROXY: "1"
+  STORAGE_DRIVER: ${STORAGE_DRIVER:-local}
+  S3_ENDPOINT: ${S3_ENDPOINT:-}
+  S3_REGION: ${S3_REGION:-auto}
+  S3_BUCKET: ${S3_BUCKET:-}
+  S3_PRIVATE_BUCKET: ${S3_PRIVATE_BUCKET:-}
+  S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
+  S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
+  MEDIA_PUBLIC_URL: ${MEDIA_PUBLIC_URL:-}
+  SMTP_URL: ${SMTP_URL:-}
+  MAIL_FROM: ${MAIL_FROM:-}
+  TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID:-}
+  TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN:-}
+  TWILIO_FROM: ${TWILIO_FROM:-}
+  WHATSAPP_TOKEN: ${WHATSAPP_TOKEN:-}
+  WHATSAPP_PHONE_NUMBER_ID: ${WHATSAPP_PHONE_NUMBER_ID:-}
+  PAYMENT_PROVIDERS: ${PAYMENT_PROVIDERS:-}
+  PAYMENT_ENV: ${PAYMENT_ENV:-test}
+  PAYPLUS_API_KEY: ${PAYPLUS_API_KEY:-}
+  PAYPLUS_SECRET_KEY: ${PAYPLUS_SECRET_KEY:-}
+  PAYPLUS_PAGE_UID: ${PAYPLUS_PAGE_UID:-}
+  CARDCOM_TERMINAL_NUMBER: ${CARDCOM_TERMINAL_NUMBER:-}
+  CARDCOM_API_NAME: ${CARDCOM_API_NAME:-}
+  CARDCOM_API_PASSWORD: ${CARDCOM_API_PASSWORD:-}
+  TRANZILA_TERMINAL_NAME: ${TRANZILA_TERMINAL_NAME:-}
+  TRANZILA_APP_KEY: ${TRANZILA_APP_KEY:-}
+  TRANZILA_SECRET: ${TRANZILA_SECRET:-}
+  TRANZILA_HANDSHAKE: ${TRANZILA_HANDSHAKE:-}
+  GROW_USER_ID: ${GROW_USER_ID:-}
+  GROW_PAGE_CODE: ${GROW_PAGE_CODE:-}
+  LOG_LEVEL: ${LOG_LEVEL:-info}
+
+services:
+  db:
+    image: postgres:17-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: toyverse
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${STORE_DB:-toyverse}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U toyverse -d ${STORE_DB:-toyverse}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    # Not published: only the containers on this network reach the database.
+
+  redis:
+    image: redis:7-bookworm
+    restart: unless-stopped
+    command: ["redis-server", "--save", "60", "100", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  # Applies database migrations, then exits. The API starts only after it succeeded.
+  migrate:
+    build: { context: .., dockerfile: deploy/Dockerfile, target: build }
+    image: toyverse-tools
+    environment: *api-env
+    working_dir: /app/apps/api
+    command: ["npx", "prisma", "migrate", "deploy"]
+    depends_on:
+      db: { condition: service_healthy }
+    restart: "no"
+
+  api:
+    build: { context: .., dockerfile: deploy/Dockerfile, target: api }
+    image: toyverse-api
+    restart: unless-stopped
+    environment: *api-env
+    volumes:
+      - uploads:/app/.data/uploads
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+
+  web:
+    build: { context: .., dockerfile: deploy/Dockerfile, target: web }
+    image: toyverse-web
+    restart: unless-stopped
+    environment:
+      API_INTERNAL_URL: http://api:4090
+      PUBLIC_WEB_URL: https://${STORE_DOMAIN}
+      MEDIA_PUBLIC_URL: ${MEDIA_PUBLIC_URL:-}
+      STORE_NOINDEX: ${STORE_NOINDEX:-}
+    depends_on:
+      api: { condition: service_healthy }
+
+  # A database backup every 24 hours into the backups volume, encrypted when BACKUP_PASSPHRASE
+  # is set, keeping the newest BACKUP_KEEP. Copy them off the server too (docs/deployment.md).
+  backup:
+    build: { context: .., dockerfile: deploy/Dockerfile, target: backup }
+    image: toyverse-backup
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://toyverse:${POSTGRES_PASSWORD}@db:5432/${STORE_DB:-toyverse}
+      BACKUP_PASSPHRASE: ${BACKUP_PASSPHRASE:-}
+      BACKUP_KEEP: ${BACKUP_KEEP:-14}
+      BACKUP_NAME: ${STORE_DB:-toyverse}
+      BACKUP_UPLOADS_DIR: /uploads
+    volumes:
+      - backups:/backups
+      - uploads:/uploads:ro
+    depends_on:
+      db: { condition: service_healthy }
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      STORE_DOMAIN: ${STORE_DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL:-}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./stores:/etc/caddy/stores:ro
+      - caddydata:/data
+      - caddyconfig:/config
+    depends_on:
+      - web
+      - api
+
+volumes:
+  pgdata:
+  redisdata:
+  uploads:
+  backups:
+  caddydata:
+  caddyconfig:

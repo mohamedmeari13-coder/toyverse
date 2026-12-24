@@ -1,0 +1,24 @@
+**/node_modules
+**/.next
+**/.next-*
+**/dist
+**/coverage
+**/*.tsbuildinfo
+.git
+.data
+backups
+playwright-report
+test-results
+web-vitals.json
+scripts/.render-tmp
+apps/api/src/generated
+apps/web/public/models
+apps/web/public/three
+docs/library
+# Secrets never go into an image
+.env
+.env.*
+!.env.example
+deploy/stores/*.env
+deploy/.env
+deploy/secrets

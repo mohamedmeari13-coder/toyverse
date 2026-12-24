@@ -1,0 +1,20 @@
+{
+  "name": "@toyverse/toys3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The original TOYVERSE 3D toy library: procedural toy models with PBR materials, animation clips, colour variants and exploded views; motion maths; GLB export.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.187.0"
+  }
+}

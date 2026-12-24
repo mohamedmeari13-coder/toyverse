@@ -1,0 +1,249 @@
+{
+ "teddy-bear": {
+  "honey": "/library/teddy-bear--honey.webp",
+  "cocoa": "/library/teddy-bear--cocoa.webp",
+  "snow": "/library/teddy-bear--snow.webp",
+  "rose": "/library/teddy-bear--rose.webp"
+ },
+ "bunny-plush": {
+  "cream": "/library/bunny-plush--cream.webp",
+  "grey": "/library/bunny-plush--grey.webp",
+  "mint": "/library/bunny-plush--mint.webp"
+ },
+ "rag-doll": {
+  "sunny": "/library/rag-doll--sunny.webp",
+  "berry": "/library/rag-doll--berry.webp",
+  "sea": "/library/rag-doll--sea.webp",
+  "mint": "/library/rag-doll--mint.webp"
+ },
+ "rubber-duck": {
+  "yellow": "/library/rubber-duck--yellow.webp",
+  "pink": "/library/rubber-duck--pink.webp",
+  "blue": "/library/rubber-duck--blue.webp"
+ },
+ "pull-elephant": {
+  "natural": "/library/pull-elephant--natural.webp",
+  "sky": "/library/pull-elephant--sky.webp"
+ },
+ "dino-rex": {
+  "leaf": "/library/dino-rex--leaf.webp",
+  "ember": "/library/dino-rex--ember.webp",
+  "lagoon": "/library/dino-rex--lagoon.webp"
+ },
+ "dino-longneck": {
+  "moss": "/library/dino-longneck--moss.webp",
+  "lilac": "/library/dino-longneck--lilac.webp"
+ },
+ "dino-tri": {
+  "sand": "/library/dino-tri--sand.webp",
+  "teal": "/library/dino-tri--teal.webp"
+ },
+ "racing-car": {
+  "red": "/library/racing-car--red.webp",
+  "blue": "/library/racing-car--blue.webp",
+  "yellow": "/library/racing-car--yellow.webp",
+  "green": "/library/racing-car--green.webp"
+ },
+ "city-car": {
+  "coral": "/library/city-car--coral.webp",
+  "teal": "/library/city-car--teal.webp",
+  "violet": "/library/city-car--violet.webp",
+  "sun": "/library/city-car--sun.webp"
+ },
+ "rc-truck": {
+  "lava": "/library/rc-truck--lava.webp",
+  "volt": "/library/rc-truck--volt.webp"
+ },
+ "dump-truck": {
+  "classic": "/library/dump-truck--classic.webp",
+  "red": "/library/dump-truck--red.webp"
+ },
+ "excavator": {
+  "yellow": "/library/excavator--yellow.webp",
+  "orange": "/library/excavator--orange.webp"
+ },
+ "cement-mixer": {
+  "classic": "/library/cement-mixer--classic.webp"
+ },
+ "train-engine": {
+  "red": "/library/train-engine--red.webp",
+  "green": "/library/train-engine--green.webp"
+ },
+ "train-wagon": {
+  "mixed": "/library/train-wagon--mixed.webp"
+ },
+ "rail-track": {
+  "natural": "/library/rail-track--natural.webp"
+ },
+ "toy-airplane": {
+  "sky": "/library/toy-airplane--sky.webp",
+  "cherry": "/library/toy-airplane--cherry.webp"
+ },
+ "helicopter": {
+  "rescue": "/library/helicopter--rescue.webp",
+  "sun": "/library/helicopter--sun.webp"
+ },
+ "sail-boat": {
+  "harbour": "/library/sail-boat--harbour.webp",
+  "sunset": "/library/sail-boat--sunset.webp"
+ },
+ "submarine": {
+  "yellow": "/library/submarine--yellow.webp",
+  "deep": "/library/submarine--deep.webp"
+ },
+ "toy-robot": {
+  "mint": "/library/toy-robot--mint.webp",
+  "tangerine": "/library/toy-robot--tangerine.webp",
+  "silver": "/library/toy-robot--silver.webp"
+ },
+ "rover-bot": {
+  "berry": "/library/rover-bot--berry.webp",
+  "ocean": "/library/rover-bot--ocean.webp"
+ },
+ "rocket": {
+  "classic": "/library/rocket--classic.webp",
+  "galaxy": "/library/rocket--galaxy.webp"
+ },
+ "flying-saucer": {
+  "lime": "/library/flying-saucer--lime.webp",
+  "violet": "/library/flying-saucer--violet.webp"
+ },
+ "alphabet-block": {
+  "latin": "/library/alphabet-block--latin.webp",
+  "arabic": "/library/alphabet-block--arabic.webp",
+  "hebrew": "/library/alphabet-block--hebrew.webp",
+  "xyz": "/library/alphabet-block--xyz.webp"
+ },
+ "number-block": {
+  "1234": "/library/number-block--1234.webp",
+  "5678": "/library/number-block--5678.webp",
+  "9012": "/library/number-block--9012.webp"
+ },
+ "wooden-puzzle": {
+  "rainbow": "/library/wooden-puzzle--rainbow.webp"
+ },
+ "stacking-rings": {
+  "rainbow": "/library/stacking-rings--rainbow.webp",
+  "pastel": "/library/stacking-rings--pastel.webp"
+ },
+ "activity-cube": {
+  "classic": "/library/activity-cube--classic.webp"
+ },
+ "board-game": {
+  "classic": "/library/board-game--classic.webp"
+ },
+ "shape-sorter": {
+  "classic": "/library/shape-sorter--classic.webp"
+ },
+ "baby-rattle": {
+  "pastel": "/library/baby-rattle--pastel.webp"
+ },
+ "rocking-horse": {
+  "classic": "/library/rocking-horse--classic.webp",
+  "unicorn": "/library/rocking-horse--unicorn.webp"
+ },
+ "xylophone": {
+  "rainbow": "/library/xylophone--rainbow.webp"
+ },
+ "toy-drum": {
+  "red": "/library/toy-drum--red.webp",
+  "blue": "/library/toy-drum--blue.webp"
+ },
+ "toy-guitar": {
+  "cherry": "/library/toy-guitar--cherry.webp",
+  "sky": "/library/toy-guitar--sky.webp"
+ },
+ "spinning-top": {
+  "stripes": "/library/spinning-top--stripes.webp"
+ },
+ "dollhouse": {
+  "cottage": "/library/dollhouse--cottage.webp",
+  "seaside": "/library/dollhouse--seaside.webp"
+ },
+ "mini-kitchen": {
+  "mint": "/library/mini-kitchen--mint.webp",
+  "blush": "/library/mini-kitchen--blush.webp"
+ },
+ "toy-castle": {
+  "stone": "/library/toy-castle--stone.webp",
+  "fairy": "/library/toy-castle--fairy.webp"
+ },
+ "gift-box": {
+  "red": "/library/gift-box--red.webp",
+  "blue": "/library/gift-box--blue.webp",
+  "green": "/library/gift-box--green.webp",
+  "purple": "/library/gift-box--purple.webp"
+ },
+ "ferris-wheel": {
+  "fair": "/library/ferris-wheel--fair.webp"
+ },
+ "building-brick": {
+  "red": "/library/building-brick--red.webp",
+  "blue": "/library/building-brick--blue.webp",
+  "yellow": "/library/building-brick--yellow.webp",
+  "green": "/library/building-brick--green.webp",
+  "white": "/library/building-brick--white.webp"
+ },
+ "beach-ball": {
+  "classic": "/library/beach-ball--classic.webp"
+ },
+ "kick-ball": {
+  "stars": "/library/kick-ball--stars.webp",
+  "berry": "/library/kick-ball--berry.webp"
+ },
+ "balance-bike": {
+  "mint": "/library/balance-bike--mint.webp",
+  "red": "/library/balance-bike--red.webp"
+ },
+ "play-slide": {
+  "sunny": "/library/play-slide--sunny.webp"
+ },
+ "toy-house": {
+  "peach": "/library/toy-house--peach.webp",
+  "sky": "/library/toy-house--sky.webp",
+  "lemon": "/library/toy-house--lemon.webp",
+  "mint": "/library/toy-house--mint.webp"
+ },
+ "lollipop-tree": {
+  "spring": "/library/lollipop-tree--spring.webp",
+  "autumn": "/library/lollipop-tree--autumn.webp",
+  "blossom": "/library/lollipop-tree--blossom.webp"
+ },
+ "pine-tree": {
+  "forest": "/library/pine-tree--forest.webp"
+ },
+ "cloud": {
+  "white": "/library/cloud--white.webp",
+  "dusk": "/library/cloud--dusk.webp"
+ },
+ "balloon": {
+  "red": "/library/balloon--red.webp",
+  "yellow": "/library/balloon--yellow.webp",
+  "blue": "/library/balloon--blue.webp",
+  "green": "/library/balloon--green.webp",
+  "pink": "/library/balloon--pink.webp",
+  "violet": "/library/balloon--violet.webp"
+ },
+ "hot-air-balloon": {
+  "rainbow": "/library/hot-air-balloon--rainbow.webp"
+ },
+ "star": {
+  "gold": "/library/star--gold.webp",
+  "silver": "/library/star--silver.webp",
+  "pink": "/library/star--pink.webp"
+ },
+ "heart-balloon": {
+  "red": "/library/heart-balloon--red.webp",
+  "pink": "/library/heart-balloon--pink.webp"
+ },
+ "bunting": {
+  "rainbow": "/library/bunting--rainbow.webp"
+ },
+ "lamp-post": {
+  "green": "/library/lamp-post--green.webp",
+  "black": "/library/lamp-post--black.webp"
+ },
+ "shop-awning": {
+  "candy": "/library/shop-awning--candy.webp"
+ }
+}

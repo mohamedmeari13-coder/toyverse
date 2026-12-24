@@ -1,0 +1,46 @@
+# Caddy in front of the shop: HTTPS (Let's Encrypt, renewed by itself), HTTP/3, compression.
+# /api/* and /media/* go straight to the API; everything else to the storefront.
+{
+	email {$ACME_EMAIL}
+	servers {
+		# Behind Cloudflare, trust its addresses for the visitor's IP (docs/deployment.md).
+		trusted_proxies static private_ranges
+	}
+}
+
+(toyverse) {
+	encode zstd gzip
+
+	# Visitors' uploads and toy pictures from the API.
+	handle /media/* {
+		reverse_proxy {args[1]}
+	}
+	handle /api/* {
+		reverse_proxy {args[1]}
+	}
+
+	# Built files with a content hash in their name never change.
+	@immutable path /_next/static/* /three/*
+	header @immutable Cache-Control "public, max-age=31536000, immutable"
+
+	handle {
+		reverse_proxy {args[0]}
+	}
+
+	log {
+		output stdout
+		format console
+	}
+}
+
+{$STORE_DOMAIN} {
+	import toyverse web:3090 api:4090
+}
+
+# www goes to the bare domain.
+www.{$STORE_DOMAIN} {
+	redir https://{$STORE_DOMAIN}{uri} permanent
+}
+
+# Shops added with npm run new-store.
+import stores/*.caddy

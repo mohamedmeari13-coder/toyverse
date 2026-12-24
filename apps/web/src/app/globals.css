@@ -1,0 +1,358 @@
+@import "tailwindcss";
+
+/*
+ * TOYVERSE design tokens. The values come from the shop's theme (admin > Theme), set as CSS
+ * variables on <html> by the layout, so the 8 presets and the owner's own colours apply without
+ * a rebuild. Tailwind utilities use them: bg-primary, text-ink, rounded-toy, font-display…
+ */
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface2);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+  --color-primary: var(--c-primary);
+  --color-primary-ink: var(--c-primary-ink);
+  --color-accent: var(--c-accent);
+  --color-accent-ink: var(--c-accent-ink);
+  --color-pop: var(--c-pop);
+  --font-display: var(--f-display);
+  --font-body: var(--f-body);
+  --radius-toy: var(--r);
+}
+
+:root {
+  --c-bg: #fff8ef;
+  --c-surface: #ffffff;
+  --c-surface2: #fff0dc;
+  --c-ink: #2b2140;
+  --c-muted: #6c6283;
+  --c-line: #eadfd0;
+  --c-primary: #5b3fd6;
+  --c-primary-ink: #ffffff;
+  --c-accent: #d93a40;
+  --c-accent-ink: #ffffff;
+  --c-pop: #ffc83d;
+  --r: 18px;
+  --f-display: var(--font-baloo), var(--font-fredoka), var(--font-rubik), system-ui, sans-serif;
+  --f-body: var(--font-rubik), system-ui, sans-serif;
+}
+
+html[data-font="playful"] {
+  --f-display: var(--font-baloo), var(--font-fredoka), var(--font-rubik), system-ui, sans-serif;
+  --f-body: var(--font-rubik), system-ui, sans-serif;
+}
+html[data-font="chunky"] {
+  --f-display: var(--font-lalezar), var(--font-secular), var(--font-rubik), system-ui, sans-serif;
+  --f-body: var(--font-rubik), system-ui, sans-serif;
+}
+html[data-font="clean"] {
+  --f-display: var(--font-alexandria), var(--font-heebo), system-ui, sans-serif;
+  --f-body: var(--font-heebo), var(--font-alexandria), system-ui, sans-serif;
+}
+html[data-font="soft"] {
+  --f-display: var(--font-messiri), var(--font-varela), var(--font-rubik), system-ui, sans-serif;
+  --f-body: var(--font-rubik), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--c-bg);
+    color: var(--c-ink);
+    font-family: var(--f-body);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    min-height: 100svh;
+    background: var(--c-bg);
+    accent-color: var(--c-primary);
+  }
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--f-display);
+    letter-spacing: -0.01em;
+    line-height: 1.12;
+  }
+  :lang(ar) h1,
+  :lang(ar) h2,
+  :lang(ar) h3 {
+    letter-spacing: 0;
+    line-height: 1.3;
+  }
+  :focus-visible {
+    outline: 3px solid var(--c-primary);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--c-pop) 60%, transparent);
+  }
+  a {
+    text-underline-offset: 0.18em;
+  }
+  [hidden] {
+    display: none !important;
+  }
+  /* Numbers read left to right in every language (prices, phone numbers, order numbers). */
+  .num {
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding-inline: 1.4rem;
+    border-radius: 999px;
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.1;
+    text-decoration: none;
+    transition:
+      transform 0.12s ease,
+      box-shadow 0.12s ease,
+      background-color 0.15s ease;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+  }
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  /* Moulded-plastic buttons: a darker lip underneath that the button presses into. */
+  .btn-primary {
+    background: var(--c-primary);
+    color: var(--c-primary-ink);
+    box-shadow:
+      0 4px 0 color-mix(in srgb, var(--c-primary) 62%, #000),
+      0 10px 18px -8px color-mix(in srgb, var(--c-primary) 60%, transparent);
+  }
+  .btn-pop {
+    background: var(--c-pop);
+    color: #2b2140;
+    box-shadow:
+      0 4px 0 color-mix(in srgb, var(--c-pop) 62%, #000),
+      0 10px 18px -8px color-mix(in srgb, var(--c-pop) 60%, transparent);
+  }
+  .btn-accent {
+    background: var(--c-accent);
+    color: var(--c-accent-ink);
+    box-shadow: 0 4px 0 color-mix(in srgb, var(--c-accent) 62%, #000);
+  }
+  .btn-primary:not(:disabled):hover,
+  .btn-pop:not(:disabled):hover,
+  .btn-accent:not(:disabled):hover {
+    transform: translateY(-1px);
+  }
+  .btn-primary:not(:disabled):active,
+  .btn-pop:not(:disabled):active,
+  .btn-accent:not(:disabled):active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 color-mix(in srgb, var(--c-ink) 40%, transparent);
+  }
+  .btn-ghost {
+    background: var(--c-surface);
+    color: var(--c-ink);
+    box-shadow: inset 0 0 0 1.5px var(--c-line);
+  }
+  .btn-ghost:hover {
+    background: var(--c-surface2);
+  }
+  .btn-sm {
+    min-height: 2.5rem;
+    padding-inline: 1rem;
+    font-size: 0.9rem;
+  }
+  .card {
+    background: var(--c-surface);
+    border-radius: var(--r);
+    box-shadow:
+      0 0 0 1px var(--c-line),
+      0 12px 28px -18px color-mix(in srgb, var(--c-ink) 40%, transparent);
+  }
+  .field {
+    display: grid;
+    gap: 0.35rem;
+    /* Beside a taller neighbour (one with a hint), the label and input stay together at the top. */
+    align-content: start;
+  }
+  .field > span:first-child {
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .input {
+    width: 100%;
+    min-height: 3rem;
+    border-radius: 14px;
+    background: var(--c-surface);
+    box-shadow: inset 0 0 0 1.5px var(--c-line);
+    padding: 0.6rem 0.95rem;
+    font-size: 1rem;
+    color: var(--c-ink);
+    transition: box-shadow 0.15s ease;
+  }
+  .input:focus {
+    outline: none;
+    box-shadow: inset 0 0 0 2px var(--c-primary);
+  }
+  .input[aria-invalid="true"] {
+    box-shadow: inset 0 0 0 2px var(--c-accent);
+  }
+  textarea.input {
+    min-height: 6rem;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.5rem;
+    padding-inline: 0.95rem;
+    border-radius: 999px;
+    background: var(--c-surface);
+    box-shadow: inset 0 0 0 1.5px var(--c-line);
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+  }
+  .chip[aria-pressed="true"],
+  .chip:has(input:checked) {
+    background: var(--c-primary);
+    color: var(--c-primary-ink);
+    box-shadow: none;
+  }
+  .chip:has(input:focus-visible) {
+    outline: 3px solid var(--c-primary);
+    outline-offset: 2px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 0.18rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  /* Admin tables: quiet rules, numbers aligned, rows that read as one line on wide screens. */
+  .atable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+  .atable th {
+    text-align: start;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--c-muted);
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--c-line);
+    white-space: nowrap;
+  }
+  .atable td {
+    padding: 0.65rem 0.75rem;
+    border-bottom: 1px solid var(--c-line);
+    vertical-align: middle;
+  }
+  .atable tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  .atable tbody tr:hover td {
+    background: color-mix(in srgb, var(--c-surface2) 55%, transparent);
+  }
+  .container-page {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 3vw, 2rem);
+  }
+  .prose-toy h2 {
+    font-size: 1.35rem;
+    margin-top: 1.6rem;
+    margin-bottom: 0.5rem;
+  }
+  .prose-toy p,
+  .prose-toy li {
+    line-height: 1.75;
+    margin-block: 0.5rem;
+  }
+  .prose-toy ul {
+    list-style: disc;
+    padding-inline-start: 1.25rem;
+  }
+  .prose-toy a {
+    color: var(--c-primary);
+    text-decoration: underline;
+  }
+}
+
+/* Rows that scroll sideways on small screens, without a visible scroll bar. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* A soft confetti dot pattern for bands and empty states. */
+.dots {
+  background-image: radial-gradient(color-mix(in srgb, var(--c-pop) 55%, transparent) 2px, transparent 2.5px), radial-gradient(color-mix(in srgb, var(--c-primary) 22%, transparent) 2px, transparent 2.5px);
+  background-size:
+    34px 34px,
+    34px 34px;
+  background-position:
+    0 0,
+    17px 17px;
+}
+
+/* The pictures shown in place of the hero scene: gently floating toy posters. */
+@keyframes tv-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--tilt, 0deg));
+  }
+  50% {
+    transform: translateY(-10px) rotate(calc(var(--tilt, 0deg) * -1));
+  }
+}
+.float-toy {
+  animation: tv-float var(--period, 6s) ease-in-out infinite;
+}
+
+@keyframes tv-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.pop-in {
+  animation: tv-pop-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

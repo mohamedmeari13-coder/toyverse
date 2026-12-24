@@ -1,0 +1,66 @@
+{
+  "name": "toyverse",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TOYVERSE: an immersive 3D toy store for local toy shops. Next.js storefront and admin, Express API, PostgreSQL, original procedural 3D toy library.",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "db:local": "node scripts/local-db.mjs",
+    "db:generate": "npm run db:generate --workspace @toyverse/api",
+    "db:migrate": "npm run db:migrate --workspace @toyverse/api",
+    "db:migrate:deploy": "npm run db:migrate:deploy --workspace @toyverse/api",
+    "db:seed": "npm run db:seed --workspace @toyverse/api --",
+    "build": "npm run build --workspace @toyverse/api && npm run build --workspace @toyverse/web",
+    "start": "node scripts/start.mjs",
+    "typecheck": "tsc -p tsconfig.json && npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "serve:test": "node scripts/e2e-stack.mjs",
+    "models": "tsx scripts/build-models.ts",
+    "posters": "node scripts/render-library.mjs posters",
+    "staff": "npm run staff --workspace @toyverse/api --",
+    "new-store": "node scripts/new-store.mjs",
+    "backup": "node scripts/backup.mjs",
+    "restore": "node scripts/restore.mjs",
+    "measure": "node scripts/measure.mjs",
+    "check": "npm run typecheck && npm run lint && npm run test",
+    "postinstall": "node scripts/postinstall.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@electric-sql/pglite": "0.6.3",
+    "@electric-sql/pglite-socket": "0.3.4",
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "22.20.8",
+    "effect": "3.22.6",
+    "esbuild": "0.28.2",
+    "eslint": "9.39.5",
+    "meshoptimizer": "1.3.0",
+    "sharp": "0.35.6",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.76.0",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "overrides": {
+    "effect": "$effect",
+    "three": "0.187.0",
+    "@types/node": "$@types/node"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  }
+}

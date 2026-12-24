@@ -1,0 +1,17 @@
+{
+  "name": "@toyverse/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Code shared by the API, storefront and admin: languages, money and VAT, cart maths, gift-finder scoring, permissions, settings, theme presets and validators.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}

@@ -1,0 +1,44 @@
+node_modules/
+.next/
+.next-*/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local data: database files, uploads, dev mail outbox, staff sign-in notes
+.data/
+
+# Secrets
+.env
+.env.local
+.env.*.local
+apps/*/.env
+apps/*/.env.local
+
+# Generated Prisma client
+apps/api/src/generated/
+
+# Rendered asset scratch output
+scripts/.render-tmp/
+
+# Speed measurements (npm run measure)
+web-vitals*.json
+
+# 3D decoders copied from three.js by scripts/postinstall.mjs
+apps/web/public/three/
+
+# Playwright's throwaway shop
+.next-e2e/
+# Generated from code by npm run models (and in the Docker build). The posters in
+# apps/web/public/library need Chrome to render (npm run posters), so they are kept in git.
+apps/web/public/models/
+# Backups (npm run backup) hold customer data: never in git
+backups/
+# Per-store settings written by npm run new-store hold secrets
+deploy/stores/*.env
+deploy/.env
+# Sign-in notes written by the seed or staff tool inside Docker (docs/deployment.md)
+deploy/secrets/
